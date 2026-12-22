@@ -1,2 +1,5 @@
+v0.9.1
+- On Android devices such as the NVIDIA Shield, the button to skip an intro or recap no longer stays on screen after the intro or recap has ended
+
 v0.9.0
 - Initial release
