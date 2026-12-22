@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.primevideo.ksooo"
+       name="Prime Video"
+       version="0.9.0"
+       provider-name="Kai Sommerfeld">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+    <import addon="inputstream.adaptive" version="22.0.0"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>video</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Watch Amazon Prime Video in Kodi</summary>
+    <description lang="en_GB">Titles to continue watching, the movies and shows in Prime, and search as folders in Kodi's video window.</description>
+    <disclaimer lang="en_GB">This add-on is not affiliated with, endorsed or sponsored by Amazon. Prime Video is a trademark of Amazon.com, Inc. or its affiliates.</disclaimer>
+    <summary lang="de_DE">Amazon Prime Video in Kodi</summary>
+    <description lang="de_DE">Fortsetzen, Filme und Serien aus Prime und die Suche als Ordner im Videofenster von Kodi.</description>
+    <disclaimer lang="de_DE">Dieses Addon steht in keiner Verbindung zu Amazon und wird von Amazon weder unterstützt noch gesponsert. Prime Video ist eine Marke der Amazon.com, Inc. oder ihrer Tochtergesellschaften.</disclaimer>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <source>https://github.com/ksooo/plugin.video.primevideo.ksooo</source>
+    <news>v0.9.0
+- Initial release</news>
+    <assets>
+      <icon>resources/icon.png</icon>
+    </assets>
+  </extension>
+</addon>

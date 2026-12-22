@@ -1,0 +1,172 @@
+# Kodi Media Center language file
+# Addon Name: Prime Video
+# Addon id: plugin.video.primevideo.ksooo
+# Addon Provider: ksooo
+msgid ""
+msgstr ""
+"Project-Id-Version: Kodi Add-ons\n"
+"Report-Msgid-Bugs-To: https://github.com/ksooo/plugin.video.primevideo.ksooo/issues\n"
+"POT-Creation-Date: 2026-12-22 12:00+0000\n"
+"PO-Revision-Date: 2026-12-22 12:00+0000\n"
+"Last-Translator: ksooo\n"
+"Language-Team: English (United Kingdom)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# settings category
+msgctxt "#30000"
+msgid "Account"
+msgstr ""
+
+# settings category
+msgctxt "#30001"
+msgid "Playback"
+msgstr ""
+
+# settings button
+msgctxt "#30016"
+msgid "Sign in"
+msgstr ""
+
+# help text of 30016
+msgctxt "#30017"
+msgid "Registers Kodi as a device of your Amazon account. The add-on shows a code to enter on Amazon's website."
+msgstr ""
+
+# settings button
+msgctxt "#30018"
+msgid "Sign out"
+msgstr ""
+
+# help text of 30018
+msgctxt "#30019"
+msgid "Removes Kodi from the devices of the Amazon account and makes the add-on forget the account."
+msgstr ""
+
+# settings spinner
+msgctxt "#30020"
+msgid "Skip intros and recaps"
+msgstr ""
+
+# help text of 30020
+msgctxt "#30021"
+msgid "Offers a button to skip the parts of an episode or movie Amazon marks as intro or recap, or skips them right away."
+msgstr ""
+
+# value of 30020
+msgctxt "#30022"
+msgid "With a button"
+msgstr ""
+
+# value of 30020
+msgctxt "#30023"
+msgid "Automatically"
+msgstr ""
+
+# value of 30020
+msgctxt "#30024"
+msgid "Never"
+msgstr ""
+
+# sign-in dialogue; {0} is a web address, {1} the code
+msgctxt "#30111"
+msgid "Go to {0} and enter the code [B]{1}[/B]."
+msgstr ""
+
+# notification
+msgctxt "#30120"
+msgid "Signed in"
+msgstr ""
+
+# notification
+msgctxt "#30121"
+msgid "Signed out"
+msgstr ""
+
+# notification
+msgctxt "#30122"
+msgid "Sign-in failed"
+msgstr ""
+
+# notification
+msgctxt "#30125"
+msgid "Prime Video did not answer as expected"
+msgstr ""
+
+# notification
+msgctxt "#30126"
+msgid "The title cannot be played"
+msgstr ""
+
+# notification
+msgctxt "#30127"
+msgid "Signed out, but Kodi stays a device of the Amazon account"
+msgstr ""
+
+# folder and heading of the search input
+msgctxt "#30201"
+msgid "Search"
+msgstr ""
+
+# folder of a season; {0} is its number
+msgctxt "#30202"
+msgid "Season {0}"
+msgstr ""
+
+# folder below search
+msgctxt "#30203"
+msgid "Recent searches"
+msgstr ""
+
+# entry below search
+msgctxt "#30204"
+msgid "New search…"
+msgstr ""
+
+# context menu of a recent search
+msgctxt "#30205"
+msgid "Delete"
+msgstr ""
+
+# confirmation
+msgctxt "#30206"
+msgid "Delete this search?"
+msgstr ""
+
+# folder
+msgctxt "#30207"
+msgid "Movies"
+msgstr ""
+
+# folder
+msgctxt "#30208"
+msgid "Shows"
+msgstr ""
+
+# folder
+msgctxt "#30209"
+msgid "All"
+msgstr ""
+
+# folder of the titles that the user started watching
+msgctxt "#30210"
+msgid "Continue watching"
+msgstr ""
+
+# button over the video
+msgctxt "#30300"
+msgid "Skip recap"
+msgstr ""
+
+# button over the video
+msgctxt "#30301"
+msgid "Skip intro"
+msgstr ""
+
+# button over the video
+msgctxt "#30302"
+msgid "Skip"
+msgstr ""

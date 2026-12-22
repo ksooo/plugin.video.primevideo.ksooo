@@ -1,0 +1,172 @@
+# Kodi Media Center language file
+# Addon Name: Prime Video
+# Addon id: plugin.video.primevideo.ksooo
+# Addon Provider: ksooo
+msgid ""
+msgstr ""
+"Project-Id-Version: Kodi Add-ons\n"
+"Report-Msgid-Bugs-To: https://github.com/ksooo/plugin.video.primevideo.ksooo/issues\n"
+"POT-Creation-Date: 2026-12-22 12:00+0000\n"
+"PO-Revision-Date: 2026-12-22 12:00+0000\n"
+"Last-Translator: ksooo\n"
+"Language-Team: German (Germany)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# settings category
+msgctxt "#30000"
+msgid "Account"
+msgstr "Konto"
+
+# settings category
+msgctxt "#30001"
+msgid "Playback"
+msgstr "Wiedergabe"
+
+# settings button
+msgctxt "#30016"
+msgid "Sign in"
+msgstr "Anmelden"
+
+# help text of 30016
+msgctxt "#30017"
+msgid "Registers Kodi as a device of your Amazon account. The add-on shows a code to enter on Amazon's website."
+msgstr "Registriert Kodi als Gerät des Amazon-Kontos. Das Addon zeigt einen Code an, der auf der Website von Amazon einzugeben ist."
+
+# settings button
+msgctxt "#30018"
+msgid "Sign out"
+msgstr "Abmelden"
+
+# help text of 30018
+msgctxt "#30019"
+msgid "Removes Kodi from the devices of the Amazon account and makes the add-on forget the account."
+msgstr "Das Addon entfernt Kodi aus den Geräten des Amazon-Kontos und vergisst das Konto."
+
+# settings spinner
+msgctxt "#30020"
+msgid "Skip intros and recaps"
+msgstr "Intro und Rückblick überspringen"
+
+# help text of 30020
+msgctxt "#30021"
+msgid "Offers a button to skip the parts of an episode or movie Amazon marks as intro or recap, or skips them right away."
+msgstr "Bietet einen Knopf an, um die Teile einer Folge oder eines Films zu überspringen, die Amazon als Intro oder Rückblick markiert, oder überspringt sie sofort."
+
+# value of 30020
+msgctxt "#30022"
+msgid "With a button"
+msgstr "Per Knopf"
+
+# value of 30020
+msgctxt "#30023"
+msgid "Automatically"
+msgstr "Automatisch"
+
+# value of 30020
+msgctxt "#30024"
+msgid "Never"
+msgstr "Nie"
+
+# sign-in dialogue; {0} is a web address, {1} the code
+msgctxt "#30111"
+msgid "Go to {0} and enter the code [B]{1}[/B]."
+msgstr "Auf {0} den Code [B]{1}[/B] eingeben."
+
+# notification
+msgctxt "#30120"
+msgid "Signed in"
+msgstr "Angemeldet"
+
+# notification
+msgctxt "#30121"
+msgid "Signed out"
+msgstr "Abgemeldet"
+
+# notification
+msgctxt "#30122"
+msgid "Sign-in failed"
+msgstr "Anmeldung fehlgeschlagen"
+
+# notification
+msgctxt "#30125"
+msgid "Prime Video did not answer as expected"
+msgstr "Prime Video hat nicht wie erwartet geantwortet"
+
+# notification
+msgctxt "#30126"
+msgid "The title cannot be played"
+msgstr "Der Titel kann nicht wiedergegeben werden"
+
+# notification
+msgctxt "#30127"
+msgid "Signed out, but Kodi stays a device of the Amazon account"
+msgstr "Abgemeldet, Kodi bleibt aber als Gerät im Amazon-Konto"
+
+# folder and heading of the search input
+msgctxt "#30201"
+msgid "Search"
+msgstr "Suche"
+
+# folder of a season; {0} is its number
+msgctxt "#30202"
+msgid "Season {0}"
+msgstr "Staffel {0}"
+
+# folder below search
+msgctxt "#30203"
+msgid "Recent searches"
+msgstr "Letzte Suchen"
+
+# entry below search
+msgctxt "#30204"
+msgid "New search…"
+msgstr "Neue Suche …"
+
+# context menu of a recent search
+msgctxt "#30205"
+msgid "Delete"
+msgstr "Löschen"
+
+# confirmation
+msgctxt "#30206"
+msgid "Delete this search?"
+msgstr "Diese Suche löschen?"
+
+# folder
+msgctxt "#30207"
+msgid "Movies"
+msgstr "Filme"
+
+# folder
+msgctxt "#30208"
+msgid "Shows"
+msgstr "Serien"
+
+# folder
+msgctxt "#30209"
+msgid "All"
+msgstr "Alle"
+
+# folder of the titles that the user started watching
+msgctxt "#30210"
+msgid "Continue watching"
+msgstr "Fortsetzen"
+
+# button over the video
+msgctxt "#30300"
+msgid "Skip recap"
+msgstr "Rückblick überspringen"
+
+# button over the video
+msgctxt "#30301"
+msgid "Skip intro"
+msgstr "Intro überspringen"
+
+# button over the video
+msgctxt "#30302"
+msgid "Skip"
+msgstr "Überspringen"
