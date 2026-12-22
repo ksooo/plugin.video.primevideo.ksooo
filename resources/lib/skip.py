@@ -49,6 +49,10 @@ BUTTON_X, BUTTON_Y, BUTTON_WIDTH, BUTTON_HEIGHT = 920, 600, 300, 56
 #: Kodi's XBFONT_CENTER_X | XBFONT_CENTER_Y.
 CENTERED = 0x02 | 0x04
 
+#: How long the button stays hidden before its window closes, for Kodi to
+#: redraw where it was.
+HIDE_MILLISECONDS = 100
+
 
 class Skipper:
     """Skips or offers to skip the parts of a title, as the setting says."""
@@ -117,6 +121,14 @@ class _Button(xbmcgui.WindowDialog):
             textColor='0xFFF0F0F0', focusedColor='0xFF101010', alignment=CENTERED)
         self.addControl(self._control)
         self.setFocus(self._control)
+
+    def close(self):
+        # Over video on a surface of its own, as on Android, Kodi redraws the
+        # interface only where something changed, which closing a window does
+        # not mark; hiding the button does.
+        self._control.setVisible(False)
+        xbmc.sleep(HIDE_MILLISECONDS)
+        super().close()
 
     def onControl(self, control):
         if control.getId() == self._control.getId():

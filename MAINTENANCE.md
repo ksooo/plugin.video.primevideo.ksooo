@@ -132,6 +132,11 @@ with `Action()` as Kodi's default keymap maps them in full screen video
 (`FORWARDED_ACTIONS`), and hide the button. `ChapterOrBigStepForward` and
 `ChapterOrBigStepBack` exist from Kodi 22 on.
 
+Over video on a surface of its own, as on Android, Kodi redraws the interface
+only where something changed, and closing a window marks nothing. The button
+is therefore hidden first and its window closed a moment later; otherwise its
+picture stays on screen until something else redraws there.
+
 ## Tests
 
 The add-on logic runs without Kodi. `tests/support.py` installs stand-ins for

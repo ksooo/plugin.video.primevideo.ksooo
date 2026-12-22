@@ -154,3 +154,11 @@ class SkipperTest(AddonTestCase):
         skipper.update(620)
         skipper.close()
         self.assertIsNone(self.button())
+
+    def test_the_button_is_hidden_before_its_window_closes(self):
+        skipper = self.skipper()
+        skipper.update(620)
+        button = self.button()
+        skipper.update(710)
+        self.assertIsNone(self.button())
+        self.assertFalse(button.closed_visible)

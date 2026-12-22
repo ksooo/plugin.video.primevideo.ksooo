@@ -70,6 +70,7 @@ xbmc = _make_module('xbmc')
 xbmc.LOGDEBUG, xbmc.LOGINFO, xbmc.LOGWARNING, xbmc.LOGERROR = 0, 1, 2, 3
 xbmc.log = lambda message, level=0: LOG.append((level, message))
 xbmc.executebuiltin = lambda command: BUILTINS.append(command)
+xbmc.sleep = lambda milliseconds: None
 xbmc.ISO_639_1 = 0
 xbmc.getLanguage = lambda format=0, region=False: LANGUAGE[0]
 xbmc.getInfoLabel = lambda label: INFO_LABELS.get(label, '')
@@ -254,8 +255,12 @@ class ControlButton:
     def __init__(self, x, y, width, height, label, **kwargs):
         self.label = label
         self.textures = (kwargs.get('focusTexture'), kwargs.get('noFocusTexture'))
+        self.visible = True
         self._id = ControlButton._next_id[0]
         ControlButton._next_id[0] += 1
+
+    def setVisible(self, visible):
+        self.visible = visible
 
     def getId(self):
         return self._id
@@ -278,6 +283,8 @@ class WindowDialog:
         WINDOWS.append(self)
 
     def close(self):
+        # Whether a control was left visible while its window closed.
+        self.closed_visible = any(control.visible for control in self.controls)
         if self in WINDOWS:
             WINDOWS.remove(self)
 
