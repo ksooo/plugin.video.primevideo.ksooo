@@ -1,3 +1,6 @@
+v0.10.0
+- New setting to sync the playback position with Amazon. It is off by default: Kodi then remembers on its own where you stopped and what you watched, and Continue watching is not shown. Switch it on under Playback to keep Kodi and Amazon's apps in step as before
+
 v0.9.1
 - On Android devices such as the NVIDIA Shield, the button to skip an intro or recap no longer stays on screen after the intro or recap has ended
 
