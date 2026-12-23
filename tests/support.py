@@ -121,6 +121,9 @@ class Settings:
     def setBool(self, setting_id, value):
         SETTINGS[setting_id] = value
 
+    def getBool(self, setting_id):
+        return SETTINGS.get(setting_id, False)
+
     def getInt(self, setting_id):
         return INT_SETTINGS.get(setting_id, 0)
 

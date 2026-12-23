@@ -14,6 +14,7 @@ from tests.support import AddonTestCase
 from tests.support import title_model
 from tests.support import titles_page
 
+from resources.lib import addon
 from resources.lib import api
 
 
@@ -132,6 +133,7 @@ class SeasonTest(AddonTestCase):
         self.assertEqual(support.PLUGIN_STATE['label_masks'], ['[%H ]%T', '[%H ]%T'])
 
     def test_episodes_show_amazons_progress(self):
+        support.SETTINGS[addon.SETTING_SYNC] = True
         self.episodes[:] = [
             episode('e1', 1, runtimeSeconds=2745, timecodeSeconds=0, completedAfterSeconds=2525),
             episode('e2', 2, runtimeSeconds=2627, timecodeSeconds=2502, completedAfterSeconds=2416),
@@ -140,6 +142,14 @@ class SeasonTest(AddonTestCase):
         tags = [list_item.info_tag.values for url, list_item, f in self.dispatch('season', '?id=se1')]
         self.assertEqual([(tag.get('Playcount'), tag.get('ResumePoint')) for tag in tags],
                          [(None, None), (1, None), (None, (1200, 2600)), (None, None)])
+
+    def test_unsynced_episodes_leave_progress_to_kodi(self):
+        self.episodes[:] = [
+            episode('e2', 2, runtimeSeconds=2627, timecodeSeconds=2502, completedAfterSeconds=2416),
+            episode('e3', 3, runtimeSeconds=2600, timecodeSeconds=1200, completedAfterSeconds=2392)]
+        tags = [list_item.info_tag.values for url, list_item, f in self.dispatch('season', '?id=se1')]
+        self.assertEqual([(tag.get('Playcount'), tag.get('ResumePoint')) for tag in tags],
+                         [(None, None), (None, None)])
 
     def test_a_still_without_modifiers_is_resized(self):
         self.episodes[:] = [episode('e1', 1, titleImageUrl169='https://images.example/still.jpg')]

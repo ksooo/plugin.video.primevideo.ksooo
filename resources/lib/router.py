@@ -76,10 +76,12 @@ class Router:
         if account.load() is None and not account.sign_in():
             xbmcplugin.endOfDirectory(self._handle, succeeded=False)
             return
-        items = [_folder_item(addon.localize(30210), 'continue'),
-                 _folder_item(addon.localize(30207), 'movies'),
-                 _folder_item(addon.localize(30208), 'shows'),
-                 _folder_item(addon.localize(30201), 'search')]
+        items = []
+        if addon.get_bool_setting(addon.SETTING_SYNC):
+            items.append(_folder_item(addon.localize(30210), 'continue'))
+        items += [_folder_item(addon.localize(30207), 'movies'),
+                  _folder_item(addon.localize(30208), 'shows'),
+                  _folder_item(addon.localize(30201), 'search')]
         xbmcplugin.addDirectoryItems(self._handle, items, len(items))
         xbmcplugin.endOfDirectory(self._handle)
 
@@ -87,7 +89,8 @@ class Router:
         resumables = self._fetch(lambda client: client.continue_watching())
         if resumables is None:
             return
-        items = [_resumable_item(resumable) for resumable in resumables]
+        sync = addon.get_bool_setting(addon.SETTING_SYNC)
+        items = [_resumable_item(resumable, sync) for resumable in resumables]
         self._finish(addon.localize(30210), 'videos', items, xbmcplugin.SORT_METHOD_UNSORTED,
                      cache=False, label_mask=CONTINUE_WATCHING_LABEL)
 
@@ -196,7 +199,8 @@ class Router:
             details = self._fetch(lambda client: client.details(season_id))
             if details is None:
                 return
-        items = [_episode_item(episode) for episode in details.episodes]
+        sync = addon.get_bool_setting(addon.SETTING_SYNC)
+        items = [_episode_item(episode, sync) for episode in details.episodes]
         self._finish(details.show_name, 'episodes', items, xbmcplugin.SORT_METHOD_UNSORTED,
                      xbmcplugin.SORT_METHOD_EPISODE, label_mask=EPISODE_LABEL)
 
@@ -248,7 +252,8 @@ class Router:
             return
         skipper = skip.Skipper(playback.skips, xbmc.Player())
         try:
-            progress.follow(client, self._params['id'], server.url, skipper.update)
+            progress.follow(client, self._params['id'], server.url, skipper.update,
+                            report=addon.get_bool_setting(addon.SETTING_SYNC))
         finally:
             skipper.close()
 
@@ -306,16 +311,18 @@ def _movie_item(title):
     return _url('play', id=title.id), list_item, False
 
 
-def _resumable_item(resumable):
-    """A title of the continue watching row, playing the movie or the episode due."""
+def _resumable_item(resumable, sync):
+    """A title of the continue watching row, playing the movie or the episode due.
+
+    With sync, it has Amazon's position."""
     if resumable.episode is not None:
-        return _episode_item(resumable.episode)
+        return _episode_item(resumable.episode, sync)
     title = resumable.title
     url, list_item, is_folder = _movie_item(title._replace(id=resumable.play_id))
     tag = list_item.getVideoInfoTag()
     if title.content_type != api.MOVIE:
         tag.setMediaType('episode')
-    if resumable.position_seconds:
+    if sync and resumable.position_seconds:
         tag.setResumePoint(resumable.position_seconds, title.runtime_seconds)
     return url, list_item, is_folder
 
@@ -344,7 +351,8 @@ def _season_item(show_name, season):
     return _url('season', id=season.id), list_item, True
 
 
-def _episode_item(episode):
+def _episode_item(episode, sync):
+    """An episode, with sync also with Amazon's position and watched state."""
     list_item = xbmcgui.ListItem(label=episode.name, offscreen=True)
     list_item.setProperty('IsPlayable', 'true')
     list_item.setArt({'thumb': episode.thumb, 'poster': episode.poster, 'fanart': episode.fanart})
@@ -359,10 +367,11 @@ def _episode_item(episode):
     tag.setMpaa(episode.rating)
     if episode.release_ms:
         tag.setFirstAired(time.strftime('%Y-%m-%d', time.gmtime(episode.release_ms / 1000)))
-    if episode.watched:
-        tag.setPlaycount(1)
-    elif episode.position_seconds:
-        tag.setResumePoint(episode.position_seconds, episode.runtime_seconds)
+    if sync:
+        if episode.watched:
+            tag.setPlaycount(1)
+        elif episode.position_seconds:
+            tag.setResumePoint(episode.position_seconds, episode.runtime_seconds)
     return _url('play', id=episode.id), list_item, False
 
 

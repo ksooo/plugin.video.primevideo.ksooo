@@ -27,6 +27,7 @@ ADDON_ICON = ADDON.getAddonInfo('icon')
 # Setting identifiers, must match resources/settings.xml.
 SETTING_SIGNED_IN = 'signed_in'
 SETTING_SKIP = 'skip'
+SETTING_SYNC = 'sync'
 
 WIDEVINE_UUID = 'edef8ba9-79d6-4ace-a3c8-27dcd51d21ed'
 
@@ -66,6 +67,10 @@ def ask_text(heading):
 def confirm(message):
     """Ask a yes/no question and return whether the answer was yes."""
     return xbmcgui.Dialog().yesno(ADDON_NAME, message)
+
+
+def get_bool_setting(setting_id):
+    return ADDON.getSettings().getBool(setting_id)
 
 
 def get_int_setting(setting_id):

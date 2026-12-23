@@ -51,6 +51,11 @@
           </constraints>
           <control type="spinner" format="string"/>
         </setting>
+        <setting id="sync" type="boolean" label="30025" help="30026">
+          <level>0</level>
+          <default>false</default>
+          <control type="toggle"/>
+        </setting>
       </group>
     </category>
   </section>

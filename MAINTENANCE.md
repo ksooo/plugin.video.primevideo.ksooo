@@ -110,6 +110,10 @@ plugin.video.yt, from the plugin call itself.
 
 ### Progress
 
+All of it depends on the setting `sync`, off by default: off, nothing is
+reported, listings carry no position or watched state from Amazon, and the
+root menu leaves out continue watching, which only Amazon fills.
+
 The plugin call stays alive while Kodi plays the title (`progress.py`) and
 reports `START`, `PLAY` and `STOP` with the position to `UpdateStream`, in
 the interval Amazon asks for. Reporting position 0 puts a title into

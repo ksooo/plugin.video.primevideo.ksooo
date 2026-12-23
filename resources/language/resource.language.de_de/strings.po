@@ -71,6 +71,16 @@ msgctxt "#30024"
 msgid "Never"
 msgstr "Nie"
 
+# settings toggle
+msgctxt "#30025"
+msgid "Sync playback position with Amazon"
+msgstr "Wiedergabeposition mit Amazon synchronisieren"
+
+# help text of 30025
+msgctxt "#30026"
+msgid "Takes over the positions and watched episodes Amazon knows and reports to Amazon how far a title was played in Kodi."
+msgstr "Übernimmt die Positionen und gesehenen Folgen, die Amazon kennt, und meldet Amazon, wie weit ein Titel in Kodi wiedergegeben wurde."
+
 # sign-in dialogue; {0} is a web address, {1} the code
 msgctxt "#30111"
 msgid "Go to {0} and enter the code [B]{1}[/B]."

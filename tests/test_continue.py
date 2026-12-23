@@ -17,6 +17,7 @@ from tests.test_shows import episode
 from tests.test_shows import season
 
 from resources.lib import account
+from resources.lib import addon
 from resources.lib import api
 
 
@@ -49,6 +50,7 @@ class ContinueWatchingTest(AddonTestCase):
     def setUp(self):
         super().setUp()
         support.sign_in()
+        support.SETTINGS[addon.SETTING_SYNC] = True
         self.continue_row = row(
             ['watchNextCarousel', 'watchlist'],
             card('se6', 'The Expanse - Season 6', 'SEASON', 'e2', 0, runtime_ms=2754000),
@@ -100,6 +102,13 @@ class ContinueWatchingTest(AddonTestCase):
         self.assertEqual(tag['ResumePoint'], (300, 7618))
         self.assertEqual(list_item.art['fanart'], 'https://images.example/m1-details-hero.jpg')
         self.assertEqual(list_item.art['poster'], 'https://images.example/m1.jpg')
+
+    def test_unsynced_the_titles_have_no_position_from_amazon(self):
+        support.SETTINGS[addon.SETTING_SYNC] = False
+        items = self.dispatch('continue')
+        self.assertEqual(self.labels(items), ['Azure Dragon', 'Winterkrieg'])
+        self.assertEqual([list_item.info_tag.values.get('ResumePoint')
+                          for url, list_item, is_folder in items], [None, None])
 
     def test_an_episode_missing_from_its_details_keeps_the_title_of_the_row(self):
         self.details['e2']['episodes'].pop()

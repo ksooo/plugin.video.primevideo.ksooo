@@ -19,6 +19,7 @@ from tests.support import title_model
 from tests.support import titles_page
 
 from resources.lib import account
+from resources.lib import addon
 from resources.lib import api
 
 
@@ -36,7 +37,7 @@ class RootTest(AddonTestCase):
         self.assertEqual(len(self.amazon.sent(account.AUTH_URL + 'register')), 1)
         self.assertIsNotNone(account.load())
         self.assertEqual(support.NOTIFICATIONS, ['L30120'])
-        self.assertEqual(len(items), 4)
+        self.assertEqual(len(items), 3)
         self.assertTrue(support.PLUGIN_STATE['succeeded'])
 
     def test_without_account_a_cancelled_sign_in_lists_nothing(self):
@@ -46,12 +47,19 @@ class RootTest(AddonTestCase):
         self.assertFalse(support.PLUGIN_STATE['succeeded'])
         self.assertEqual(support.BUILTINS, [])
 
-    def test_the_menu_offers_continue_watching_movies_shows_and_search(self):
+    def test_the_menu_offers_movies_shows_and_search(self):
         support.sign_in()
         items = self.dispatch()
         self.assertEqual([url for url, list_item, is_folder in items],
-                         [support.BASE_URL + 'continue/', support.BASE_URL + 'movies/',
-                          support.BASE_URL + 'shows/', support.BASE_URL + 'search/'])
+                         [support.BASE_URL + 'movies/', support.BASE_URL + 'shows/',
+                          support.BASE_URL + 'search/'])
+
+    def test_synced_the_menu_offers_continue_watching_first(self):
+        support.sign_in()
+        support.SETTINGS[addon.SETTING_SYNC] = True
+        items = self.dispatch()
+        self.assertEqual(items[0][0], support.BASE_URL + 'continue/')
+        self.assertEqual(len(items), 4)
 
     def test_an_unknown_route_lists_nothing(self):
         self.dispatch('nowhere')

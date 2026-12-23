@@ -21,10 +21,11 @@ REPORT_INTERVAL_SECONDS = 180
 START_TIMEOUT_SECONDS = 30
 
 
-def follow(client, title_id, url, on_position=lambda position: None):
-    """Report the playback of url as that of title_id for as long as Kodi plays it.
+def follow(client, title_id, url, on_position=lambda position: None, report=True):
+    """Follow the playback of url for as long as Kodi plays it.
 
-    Every second, on_position gets the position played at.
+    Every second, on_position gets the position played at. With report, the
+    playback is reported as that of title_id.
     """
     monitor = xbmc.Monitor()
     player = xbmc.Player()
@@ -36,7 +37,7 @@ def follow(client, title_id, url, on_position=lambda position: None):
         waited += 1
         position = _position(player, url)
 
-    interval = _report(client, title_id, 'START', position)
+    interval = _report(client, title_id, 'START', position) if report else None
     on_position(position)
     seconds = 0
     while not monitor.waitForAbort(1):
@@ -46,10 +47,11 @@ def follow(client, title_id, url, on_position=lambda position: None):
         position = current
         on_position(position)
         seconds += 1
-        if seconds >= interval:
+        if report and seconds >= interval:
             interval = _report(client, title_id, 'PLAY', position)
             seconds = 0
-    _report(client, title_id, 'STOP', position)
+    if report:
+        _report(client, title_id, 'STOP', position)
 
 
 def _report(client, title_id, event, position):

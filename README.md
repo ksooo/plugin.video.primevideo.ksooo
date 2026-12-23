@@ -11,7 +11,8 @@ The top level offers:
 
 * **Continue watching**: the titles the account is in the middle of, as in the row of the same
   name in Amazon's apps - for a show, the episode to go on with, labelled with the show and the
-  episode's number, e.g. "The Expanse – 6x02 Azure Dragon".
+  episode's number, e.g. "The Expanse – 6x02 Azure Dragon". Only offered while playback is
+  synced with Amazon, see below.
 * **Movies** and **Shows**: **All**, then Amazon's genres, each with up to 120 titles included in
   Prime, sorted by title.
 * **Search**: a new search, and the 20 recent searches to run again or delete.
@@ -44,7 +45,10 @@ automatically instead, or never.
 
 ## Syncing with Amazon
 
-Kodi and the account stay in step on how far you got:
+With **Playback ▸ Sync playback position with Amazon**, off by default, Kodi and the account
+stay in step on how far you got. Off, nothing goes to Amazon and nothing comes from it: Kodi
+keeps resume points and watched state on its own, and **Continue watching** is not offered.
+Switched on:
 
 * While a title plays in Kodi, the add-on reports the position to Amazon, so Amazon's apps go on
   where Kodi stopped, and the title shows up in **Continue watching**.

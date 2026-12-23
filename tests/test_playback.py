@@ -120,9 +120,17 @@ class PlaybackTest(AddonTestCase):
         self.assertEqual(self.amazon.reports(), [])
 
     def test_the_playback_is_reported_to_the_account(self):
+        support.SETTINGS[addon.SETTING_SYNC] = True
         support.PLAYBACK[:] = [(MANIFEST_URL, 300), (MANIFEST_URL, 301), None]
         self.play()
         self.assertEqual(self.amazon.reports(), [('m1', 'START', '300'), ('m1', 'STOP', '301')])
+
+    def test_unsynced_the_playback_is_not_reported_but_skipped(self):
+        support.INT_SETTINGS[addon.SETTING_SKIP] = skip.AUTOMATICALLY
+        support.PLAYBACK[:] = [(MANIFEST_URL, 5), (MANIFEST_URL, 10), None]
+        self.play()
+        self.assertEqual(self.amazon.reports(), [])
+        self.assertEqual(support.SEEKS, [65])
 
     def test_the_parts_amazon_marks_are_skipped(self):
         support.INT_SETTINGS[addon.SETTING_SKIP] = skip.AUTOMATICALLY
