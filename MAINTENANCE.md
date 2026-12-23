@@ -120,7 +120,10 @@ the interval Amazon asks for. Reporting position 0 puts a title into
 continue watching; reporting its runtime marks it watched and removes it.
 Changes made in Kodi's context menu are not passed on: marking watched
 would work this way, marking unwatched and resetting a resume point would
-not, so none of them is.
+not, so none of them is. With `sync` on, every playable item sets the item
+properties `SupportsMarkWatched`, `SupportsMarkUnwatched` and
+`SupportsResetResumePoint` to `false` (`UNSYNCABLE_CHANGES`), with which
+Kodi 23 hides those entries; older versions ignore them.
 
 ### Skipping intros and recaps
 

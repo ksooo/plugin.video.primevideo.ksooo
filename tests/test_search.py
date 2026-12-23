@@ -14,7 +14,9 @@ from tests.support import AddonTestCase
 from tests.support import title_model
 from tests.support import titles_page
 
+from resources.lib import addon
 from resources.lib import api
+from resources.lib import router
 from resources.lib import search
 
 
@@ -47,6 +49,12 @@ class SearchTest(AddonTestCase):
         self.assertEqual(self.amazon.pages_sent(api.SEARCH)[0].query['phrase'], 'dune')
         self.assertEqual(self.labels(items), ['Dune'])
         self.assertEqual(support.PLUGIN_STATE['category'], 'dune')
+
+    def test_synced_movies_cannot_be_marked_or_reset_in_kodi(self):
+        support.SETTINGS[addon.SETTING_SYNC] = True
+        url, list_item, is_folder = self.dispatch('search/results', '?q=dune')[0]
+        self.assertEqual({name: list_item.properties.get(name) for name in router.UNSYNCABLE_CHANGES},
+                         dict.fromkeys(router.UNSYNCABLE_CHANGES, 'false'))
 
 
 class RecentSearchesTest(AddonTestCase):

@@ -16,6 +16,7 @@ from tests.support import titles_page
 
 from resources.lib import addon
 from resources.lib import api
+from resources.lib import router
 
 
 def season(season_id, number, in_prime=True):
@@ -150,6 +151,18 @@ class SeasonTest(AddonTestCase):
         tags = [list_item.info_tag.values for url, list_item, f in self.dispatch('season', '?id=se1')]
         self.assertEqual([(tag.get('Playcount'), tag.get('ResumePoint')) for tag in tags],
                          [(None, None), (None, None)])
+
+    def test_synced_episodes_cannot_be_marked_or_reset_in_kodi(self):
+        support.SETTINGS[addon.SETTING_SYNC] = True
+        self.episodes[:] = [episode('e1', 1)]
+        url, list_item, is_folder = self.dispatch('season', '?id=se1')[0]
+        self.assertEqual({name: list_item.properties.get(name) for name in router.UNSYNCABLE_CHANGES},
+                         dict.fromkeys(router.UNSYNCABLE_CHANGES, 'false'))
+
+    def test_unsynced_episodes_can_be_marked_and_reset_in_kodi(self):
+        self.episodes[:] = [episode('e1', 1)]
+        url, list_item, is_folder = self.dispatch('season', '?id=se1')[0]
+        self.assertFalse(set(router.UNSYNCABLE_CHANGES) & set(list_item.properties))
 
     def test_a_still_without_modifiers_is_resized(self):
         self.episodes[:] = [episode('e1', 1, titleImageUrl169='https://images.example/still.jpg')]

@@ -56,8 +56,9 @@ Switched on:
   Amazon considers them finished. Movies resume from Amazon's position in **Continue watching**;
   in the other folders, what Kodi remembers holds.
 
-Kodi's context menu entries to mark a title watched or unwatched or to reset its resume point do
-not reach Amazon.
+Marking a title watched or unwatched in Kodi or resetting its resume point does not reach Amazon.
+While syncing is on, Kodi 23 and newer therefore leave these context menu entries out; older
+versions offer them, but Amazon's state comes back with the next listing.
 
 ## Requirements
 

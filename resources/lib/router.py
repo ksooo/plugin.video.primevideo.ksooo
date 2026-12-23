@@ -50,6 +50,11 @@ CATALOGUES = {'movies': api.MOVIES, 'shows': api.SHOWS}
 EPISODE_LABEL = '[%H ]%T'
 CONTINUE_WATCHING_LABEL = '[%Z – ][%H ]%T'
 
+#: Item properties for the changes in Kodi that cannot be passed on to Amazon, keeping Kodi
+#: from offering them while playback is synced.
+UNSYNCABLE_CHANGES = ('SupportsMarkWatched', 'SupportsMarkUnwatched',
+                      'SupportsResetResumePoint')
+
 #: ISA fetches the manifest right after the URL is resolved.
 MANIFEST_TIMEOUT_SECONDS = 30
 
@@ -166,12 +171,13 @@ class Router:
         titles = self._fetch(fetch)
         if titles is None:
             return
+        sync = addon.get_bool_setting(addon.SETTING_SYNC)
         items = []
         for title in titles:
             if not title.in_prime:
                 continue
             if title.content_type == api.MOVIE:
-                items.append(_movie_item(title))
+                items.append(_movie_item(title, sync))
             elif title.content_type in (api.SERIES, api.SEASON):
                 items.append(_show_item(title))
         sort_methods = [xbmcplugin.SORT_METHOD_UNSORTED, xbmcplugin.SORT_METHOD_TITLE]
@@ -296,9 +302,11 @@ def _search_item(query):
     return _url('search/results', q=query), list_item, True
 
 
-def _movie_item(title):
+def _movie_item(title, sync):
+    """A movie, with sync not to be marked or reset in Kodi."""
     list_item = xbmcgui.ListItem(label=title.name, offscreen=True)
     list_item.setProperty('IsPlayable', 'true')
+    _deny_unsyncable_changes(list_item, sync)
     list_item.setArt({'poster': title.poster, 'thumb': title.poster, 'fanart': title.fanart})
     tag = list_item.getVideoInfoTag()
     tag.setMediaType('movie')
@@ -318,7 +326,7 @@ def _resumable_item(resumable, sync):
     if resumable.episode is not None:
         return _episode_item(resumable.episode, sync)
     title = resumable.title
-    url, list_item, is_folder = _movie_item(title._replace(id=resumable.play_id))
+    url, list_item, is_folder = _movie_item(title._replace(id=resumable.play_id), sync)
     tag = list_item.getVideoInfoTag()
     if title.content_type != api.MOVIE:
         tag.setMediaType('episode')
@@ -352,9 +360,10 @@ def _season_item(show_name, season):
 
 
 def _episode_item(episode, sync):
-    """An episode, with sync also with Amazon's position and watched state."""
+    """An episode, with sync with Amazon's position and watched state, not to be changed in Kodi."""
     list_item = xbmcgui.ListItem(label=episode.name, offscreen=True)
     list_item.setProperty('IsPlayable', 'true')
+    _deny_unsyncable_changes(list_item, sync)
     list_item.setArt({'thumb': episode.thumb, 'poster': episode.poster, 'fanart': episode.fanart})
     tag = list_item.getVideoInfoTag()
     tag.setMediaType('episode')
@@ -373,6 +382,12 @@ def _episode_item(episode, sync):
         elif episode.position_seconds:
             tag.setResumePoint(episode.position_seconds, episode.runtime_seconds)
     return _url('play', id=episode.id), list_item, False
+
+
+def _deny_unsyncable_changes(list_item, sync):
+    if sync:
+        for name in UNSYNCABLE_CHANGES:
+            list_item.setProperty(name, 'false')
 
 
 _ROUTES = {
